@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Алексей Ходеев — Бизнес-тренер по практическому применению ИИ и B2B</title>
   <meta name="description" content="Сертифицированный бизнес-тренер по практическому применению ИИ. Корпоративные воркшопы: автоматизация Excel, анализ данных, подготовка презентаций, B2B-продажи и управление.">
   
@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=mobile_v32">
+  <link rel="stylesheet" href="style.css?v=mobile_v41">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
 </head>
@@ -30,7 +30,7 @@
         </div>
       </a>
 
-      <nav class="nav-menu" aria-label="Основная навигация">
+      <nav class="nav-menu" id="main-nav-menu" aria-label="Основная навигация">
         <a href="#hero" class="nav-link active" data-nav-target="hero">Главная</a>
         <a href="#trainings" class="nav-link" data-nav-target="trainings">Тренинги</a>
         <a href="#about" class="nav-link" data-nav-target="about">О тренере</a>
@@ -42,6 +42,10 @@
           <span class="header-btn-text-full">Обсудить обучение</span>
           <span class="header-btn-text-mob">Обсудить</span>
         </a>
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="main-nav-menu">
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -82,12 +86,19 @@
             </div>
 
             <div class="hero-social-links" aria-label="Социальные сети Алексея Ходеева">
-              <a href="#" target="_blank" rel="noopener noreferrer" class="social-square-btn social-youtube" title="YouTube" aria-label="YouTube">
+              <a href="https://www.youtube.com/@ahodeev" target="_blank" rel="noopener noreferrer" class="social-square-btn social-youtube" title="YouTube" aria-label="YouTube">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                 </svg>
               </a>
 
+              <a href="https://t.me/ahodeev" target="_blank" rel="noopener noreferrer" class="social-square-btn social-telegram" title="Telegram" aria-label="Telegram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.94 4.66c.2-.84-.3-1.18-.98-.92L2.46 10.9c-.82.32-.81.79-.14 1l4.74 1.48 10.98-6.92c.52-.32.99-.14.6.2l-8.89 8.03-.33 4.86c.48 0 .7-.22.97-.48l2.33-2.26 4.84 3.57c.89.49 1.53.24 1.75-.82l2.63-12.9z"/>
+                </svg>
+              </a>
+
+              <!-- Временно скрыто: Instagram и TikTok
               <a href="#" target="_blank" rel="noopener noreferrer" class="social-square-btn social-instagram" title="Instagram" aria-label="Instagram">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -101,8 +112,9 @@
                   <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.47 6.27 6.27 0 0 0 1.86-4.47V8.71a8.18 8.18 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.86-.14z"/>
                 </svg>
               </a>
+              -->
 
-              <a href="#" target="_blank" rel="noopener noreferrer" class="social-square-btn social-setka" title="Сетка" aria-label="Сетка">
+              <a href="https://setka.ru/users/593af1a1-42ac-43ac-874f-bf052cf543a5" target="_blank" rel="noopener noreferrer" class="social-square-btn social-setka" title="Сетка" aria-label="Сетка">
                 <img src="assets/images/social_setka.webp" alt="Сетка" class="social-setka-icon" width="20" height="19">
               </a>
             </div>
@@ -248,7 +260,8 @@
               </ul>
               <div class="training-card-actions">
                 <button class="btn btn-card-primary" data-open-training-modal="ai-tables">
-                  Программа тренинга →
+                  <span class="btn-card-text-full">Программа тренинга →</span>
+                  <span class="btn-card-text-mob">Подробнее →</span>
                 </button>
                 <a href="assets/docs/Programma_AI_Tables_Khodeev.pdf" download="Программа_Ходеев_Работа_с_таблицами_ИИ.pdf" class="btn btn-card-pdf" title="Скачать PDF">
                   PDF ↗
@@ -275,7 +288,8 @@
               </ul>
               <div class="training-card-actions">
                 <button class="btn btn-card-primary" data-open-training-modal="chess-mgmt">
-                  Программа тренинга →
+                  <span class="btn-card-text-full">Программа тренинга →</span>
+                  <span class="btn-card-text-mob">Подробнее →</span>
                 </button>
                 <a href="assets/docs/Programma_Chess_Management_Khodeev.pdf" download="Программа_Ходеев_Шахматы_в_управлении.pdf" class="btn btn-card-pdf" title="Скачать PDF">
                   PDF ↗
@@ -302,7 +316,8 @@
               </ul>
               <div class="training-card-actions">
                 <button class="btn btn-card-primary" data-open-training-modal="custom-training">
-                  Программа тренинга →
+                  <span class="btn-card-text-full">Программа тренинга →</span>
+                  <span class="btn-card-text-mob">Подробнее →</span>
                 </button>
                 <button class="btn btn-card-pdf" data-open-modal title="Обсудить задачу">
                   Запрос ↗
@@ -329,36 +344,10 @@
               </ul>
               <div class="training-card-actions">
                 <button class="btn btn-card-primary" data-open-training-modal="ai-pres">
-                  Программа тренинга →
+                  <span class="btn-card-text-full">Программа тренинга →</span>
+                  <span class="btn-card-text-mob">Подробнее →</span>
                 </button>
                 <a href="assets/docs/Programma_AI_Presentations_Khodeev.pdf" download="Программа_Ходеев_Создание_презентаций_ИИ.pdf" class="btn btn-card-pdf" title="Скачать PDF">
-                  PDF ↗
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5. ИИ-агенты -->
-          <article class="training-card is-hidden" data-category="ai" data-training-id="ai-agents">
-            <div class="training-card-media">
-              <img src="assets/images/cover_ai_agents.webp" alt="Применение ИИ-агентов в бизнесе" class="training-cover-img" width="600" height="323" loading="lazy">
-            </div>
-            <div class="training-card-body">
-              <div class="training-card-meta">
-                <span class="meta-duration">6 часов · Воркшоп</span>
-                <span class="meta-mode">Очно / Онлайн / Вебинар</span>
-              </div>
-              <h3 class="training-card-title">Применение ИИ-агентов<br>в бизнесе</h3>
-              <ul class="training-bullets">
-                <li>Изучение принципов работы ИИ-агентов и безопасного делегирования им задач</li>
-                <li>Создание ИИ-помощников для автоматизации рутины руководителя: от календарей и встреч до почты и документов</li>
-                <li>Настройка ИИ-агентов для контроля задач сотрудников, мониторинга информации и аналитики для принятия решений</li>
-              </ul>
-              <div class="training-card-actions">
-                <button class="btn btn-card-primary" data-open-training-modal="ai-agents">
-                  Программа тренинга →
-                </button>
-                <a href="assets/docs/Programma_AI_Agents_Business_Khodeev.pdf" download="Программа_Ходеев_ИИ_Агенты_в_бизнесе.pdf" class="btn btn-card-pdf" title="Скачать PDF">
                   PDF ↗
                 </a>
               </div>
@@ -383,7 +372,8 @@
               </ul>
               <div class="training-card-actions">
                 <button class="btn btn-card-primary" data-open-training-modal="spin-sales">
-                  Программа тренинга →
+                  <span class="btn-card-text-full">Программа тренинга →</span>
+                  <span class="btn-card-text-mob">Подробнее →</span>
                 </button>
                 <a href="assets/docs/Programma_SPIN_Sales_Khodeev.pdf" download="Программа_Ходеев_SPIN_Продажи_B2B.pdf" class="btn btn-card-pdf" title="Скачать PDF">
                   PDF ↗
@@ -410,7 +400,8 @@
               </ul>
               <div class="training-card-actions">
                 <button class="btn btn-card-primary" data-open-training-modal="cold-calls">
-                  Программа тренинга →
+                  <span class="btn-card-text-full">Программа тренинга →</span>
+                  <span class="btn-card-text-mob">Подробнее →</span>
                 </button>
                 <a href="assets/docs/Programma_Cold_Calls_Khodeev.pdf" download="Программа_Ходеев_Холодные_звонки_ЛПР.pdf" class="btn btn-card-pdf" title="Скачать PDF">
                   PDF ↗
@@ -437,7 +428,8 @@
               </ul>
               <div class="training-card-actions">
                 <button class="btn btn-card-primary" data-open-training-modal="sales-stages">
-                  Программа тренинга →
+                  <span class="btn-card-text-full">Программа тренинга →</span>
+                  <span class="btn-card-text-mob">Подробнее →</span>
                 </button>
                 <a href="assets/docs/Programma_Sales_Stages_Retail_Khodeev.pdf" download="Программа_Ходеев_Этапы_продаж_в_ритейле.pdf" class="btn btn-card-pdf" title="Скачать PDF">
                   PDF ↗
@@ -464,7 +456,8 @@
               </ul>
               <div class="training-card-actions">
                 <button class="btn btn-card-primary" data-open-training-modal="smart-goals">
-                  Программа тренинга →
+                  <span class="btn-card-text-full">Программа тренинга →</span>
+                  <span class="btn-card-text-mob">Подробнее →</span>
                 </button>
                 <a href="assets/docs/Programma_SMART_Goals_Khodeev.pdf" download="Программа_Ходеев_SMART_постановка_целей.pdf" class="btn btn-card-pdf" title="Скачать PDF">
                   PDF ↗
@@ -473,7 +466,37 @@
             </div>
           </article>
 
+          <!-- 5. ИИ-агенты -->
+          <article class="training-card is-hidden" data-category="ai mgmt" data-training-id="ai-agents">
+            <div class="training-card-media">
+              <img src="assets/images/cover_ai_agents.webp" alt="Применение ИИ-агентов в бизнесе" class="training-cover-img" width="600" height="323" loading="lazy">
+            </div>
+            <div class="training-card-body">
+              <div class="training-card-meta">
+                <span class="meta-duration">6 часов · Воркшоп</span>
+                <span class="meta-mode">Очно / Онлайн / Вебинар</span>
+              </div>
+              <h3 class="training-card-title">Применение ИИ-агентов<br>в бизнесе</h3>
+              <ul class="training-bullets">
+                <li>Изучение принципов работы ИИ-агентов и безопасного делегирования им задач</li>
+                <li>Создание ИИ-помощников для автоматизации рутины руководителя: от календарей и встреч до почты и документов</li>
+                <li>Настройка ИИ-агентов для контроля задач сотрудников, мониторинга информации и аналитики для принятия решений</li>
+              </ul>
+              <div class="training-card-actions">
+                <button class="btn btn-card-primary" data-open-training-modal="ai-agents">
+                  <span class="btn-card-text-full">Программа тренинга →</span>
+                  <span class="btn-card-text-mob">Подробнее →</span>
+                </button>
+                <a href="assets/docs/Programma_AI_Agents_Business_Khodeev.pdf" download="Программа_Ходеев_ИИ_Агенты_в_бизнесе.pdf" class="btn btn-card-pdf" title="Скачать PDF">
+                  PDF ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
         </div>
+
+        <div class="trainings-carousel-dots" id="trainings-carousel-dots" aria-label="Индикатор слайдов программ"></div>
 
       </div>
     </section>
@@ -533,7 +556,7 @@
                   </div>
                   <div class="bento-cred-body">
                     <h4 class="bento-cred-title">Создание ИИ-агентов для бизнеса</h4>
-                    <p class="bento-cred-desc">Курс Alexey Andreevsky. Проектирование мультиагентных систем: автоматизация рутины и аналитика рабочих данных.</p>
+                    <p class="bento-cred-desc">Курс Алексея Андреевского. Проектирование мультиагентных систем: автоматизация рутины и аналитика рабочих данных.</p>
                   </div>
                 </div>
               </div>
@@ -718,8 +741,8 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"></path></svg>
                   </div>
                   <div class="form-field-content">
-                    <label for="form-company" class="form-field-label">Компания / Сфера деятельности *</label>
-                    <input type="text" id="form-company" name="company" class="form-field-input" autocomplete="organization" required>
+                    <label for="form-company" class="form-field-label">Компания / Сфера деятельности</label>
+                    <input type="text" id="form-company" name="company" class="form-field-input" autocomplete="organization">
                   </div>
                 </div>
 
@@ -730,18 +753,18 @@
                   <div class="form-field-content">
                     <label for="form-program" class="form-field-label">Интересующая программа</label>
                     <div class="custom-select-trigger" id="custom-select-trigger" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox">
-                      <span class="custom-select-value" id="custom-select-value">Индивидуальный формат под команду</span>
+                      <span class="custom-select-value" id="custom-select-value">Тренинг под ваш запрос</span>
                     </div>
                     <select id="form-program" name="program" class="form-field-select visually-hidden-select" tabindex="-1">
+                      <option value="Тренинг под ваш запрос" selected>Тренинг под ваш запрос</option>
                       <option value="Работа с таблицами при помощи ИИ">Работа с таблицами при помощи ИИ</option>
-                      <option value="Создание презентаций и анализ данных">Создание презентаций и анализ данных</option>
+                      <option value="Создание презентаций с помощью ИИ">Создание презентаций с помощью ИИ</option>
                       <option value="Применение ИИ-агентов в бизнесе">Применение ИИ-агентов в бизнесе</option>
-                      <option value="SPIN-продажи в B2B">SPIN-продажи в B2B</option>
-                      <option value="Холодные звонки и выход на ЛПР">Холодные звонки и выход на ЛПР</option>
-                      <option value="Этапы продаж в ритейле">Этапы продаж в ритейле</option>
-                      <option value="Управление SMART">Управление по SMART</option>
-                      <option value="Шахматы как модель управления">Шахматы как модель управления</option>
-                      <option value="Индивидуальная программа" selected>Индивидуальный формат под команду</option>
+                      <option value="Постановка целей по SMART">Постановка целей по SMART</option>
+                      <option value="Шахматы в управлении командой">Шахматы в управлении командой</option>
+                      <option value="SPIN продажи">SPIN продажи</option>
+                      <option value="Холодные продажи по телефону">Холодные продажи по телефону</option>
+                      <option value="Этапы продаж в B2C">Этапы продаж в B2C</option>
                     </select>
                   </div>
                   <div class="form-field-select-arrow" aria-hidden="true">
@@ -749,25 +772,41 @@
                   </div>
 
                   <!-- Выпадающее окно: категории + список программ -->
+                  <div class="custom-select-backdrop" id="custom-select-backdrop" aria-hidden="true"></div>
                   <div class="custom-select-dropdown" id="custom-select-dropdown" role="listbox">
+                    <div class="custom-select-mobile-header">
+                      <span class="custom-select-mobile-title">Выберите программу</span>
+                      <button type="button" class="custom-select-close-btn" id="custom-select-close-btn" aria-label="Закрыть список программ">✕</button>
+                    </div>
                     <!-- 4 кнопки-фильтра по направлениям -->
                     <div class="select-category-bar" role="tablist" aria-label="Категории тренингов">
-                      <button type="button" class="select-cat-btn" data-category="ai">ИИ</button>
-                      <button type="button" class="select-cat-btn" data-category="sales">Продажи</button>
+                      <button type="button" class="select-cat-btn active" data-category="custom">Индивидуально</button>
+                      <button type="button" class="select-cat-btn" data-category="ai">Прикладной ИИ</button>
                       <button type="button" class="select-cat-btn" data-category="mgmt">Управление</button>
-                      <button type="button" class="select-cat-btn active" data-category="custom">Индивидуальный формат</button>
+                      <button type="button" class="select-cat-btn" data-category="sales">Продажи</button>
                     </div>
 
                     <!-- Списки программ по категориям -->
                     <div class="select-options-container">
-                      <!-- 1. ИИ (3 программы) -->
+                      <!-- 1. Индивидуально (1 программа) -->
+                      <div class="select-category-group active" data-category-group="custom">
+                        <div class="custom-select-option active" data-value="Тренинг под ваш запрос">
+                          <div class="custom-format-content">
+                            <span class="option-text option-text-bold">Тренинг под ваш запрос</span>
+                            <span class="option-sub">Адаптация программы под задачи, специфику и рабочие файлы вашей компании</span>
+                          </div>
+                          <span class="option-check" aria-hidden="true">✓</span>
+                        </div>
+                      </div>
+
+                      <!-- 2. Прикладной ИИ (3 программы) -->
                       <div class="select-category-group" data-category-group="ai">
                         <div class="custom-select-option" data-value="Работа с таблицами при помощи ИИ">
                           <span class="option-text">Работа с таблицами при помощи ИИ</span>
                           <span class="option-check" aria-hidden="true">✓</span>
                         </div>
-                        <div class="custom-select-option" data-value="Создание презентаций и анализ данных">
-                          <span class="option-text">Создание презентаций и анализ данных</span>
+                        <div class="custom-select-option" data-value="Создание презентаций с помощью ИИ">
+                          <span class="option-text">Создание презентаций с помощью ИИ</span>
                           <span class="option-check" aria-hidden="true">✓</span>
                         </div>
                         <div class="custom-select-option" data-value="Применение ИИ-агентов в бизнесе">
@@ -776,41 +815,30 @@
                         </div>
                       </div>
 
-                      <!-- 2. Продажи (3 программы) -->
-                      <div class="select-category-group" data-category-group="sales">
-                        <div class="custom-select-option" data-value="SPIN-продажи в B2B">
-                          <span class="option-text">SPIN-продажи в B2B</span>
-                          <span class="option-check" aria-hidden="true">✓</span>
-                        </div>
-                        <div class="custom-select-option" data-value="Холодные звонки и выход на ЛПР">
-                          <span class="option-text">Холодные звонки и выход на ЛПР</span>
-                          <span class="option-check" aria-hidden="true">✓</span>
-                        </div>
-                        <div class="custom-select-option" data-value="Этапы продаж в ритейле">
-                          <span class="option-text">Этапы продаж в ритейле</span>
-                          <span class="option-check" aria-hidden="true">✓</span>
-                        </div>
-                      </div>
-
                       <!-- 3. Управление (2 программы) -->
                       <div class="select-category-group" data-category-group="mgmt">
-                        <div class="custom-select-option" data-value="Управление SMART">
-                          <span class="option-text">Управление по SMART</span>
+                        <div class="custom-select-option" data-value="Постановка целей по SMART">
+                          <span class="option-text">Постановка целей по SMART</span>
                           <span class="option-check" aria-hidden="true">✓</span>
                         </div>
-                        <div class="custom-select-option" data-value="Шахматы как модель управления">
-                          <span class="option-text">Шахматы как модель управления</span>
+                        <div class="custom-select-option" data-value="Шахматы в управлении командой">
+                          <span class="option-text">Шахматы в управлении командой</span>
                           <span class="option-check" aria-hidden="true">✓</span>
                         </div>
                       </div>
 
-                      <!-- 4. Индивидуальный формат (1 программа) -->
-                      <div class="select-category-group active" data-category-group="custom">
-                        <div class="custom-select-option active" data-value="Индивидуальная программа">
-                          <div class="custom-format-content">
-                            <span class="option-text option-text-bold">Индивидуальный формат под команду</span>
-                            <span class="option-sub">Адаптация программы под задачи, специфику и рабочие файлы вашей компании</span>
-                          </div>
+                      <!-- 4. Продажи (3 программы) -->
+                      <div class="select-category-group" data-category-group="sales">
+                        <div class="custom-select-option" data-value="SPIN продажи">
+                          <span class="option-text">SPIN продажи</span>
+                          <span class="option-check" aria-hidden="true">✓</span>
+                        </div>
+                        <div class="custom-select-option" data-value="Холодные продажи по телефону">
+                          <span class="option-text">Холодные продажи по телефону</span>
+                          <span class="option-check" aria-hidden="true">✓</span>
+                        </div>
+                        <div class="custom-select-option" data-value="Этапы продаж в B2C">
+                          <span class="option-text">Этапы продаж в B2C</span>
                           <span class="option-check" aria-hidden="true">✓</span>
                         </div>
                       </div>
@@ -1025,6 +1053,6 @@
 
   <!-- Всплывающее уведомление (Toast) -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=select_tabs_v30"></script>
+  <script src="script.js?v=mobile_v41"></script>
 </body>
 </html>

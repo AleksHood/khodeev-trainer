@@ -228,11 +228,39 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================
-  // 2. ОДНОСТРАНИЧНАЯ ПЛАВНАЯ НАВИГАЦИЯ И SCROLLSPY
+  // 2. ОДНОСТРАНИЧНАЯ ПЛАВНАЯ НАВИГАЦИЯ, МОБИЛЬНОЕ МЕНЮ И SCROLLSPY
   // ==========================================
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
   const mainHeader = document.querySelector('.header, .main-header');
+  const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+
+  function setMobileMenuOpen(isOpen) {
+    if (!mainHeader || !mobileMenuToggle) return;
+    mainHeader.classList.toggle('menu-open', isOpen);
+    mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню навигации' : 'Открыть меню навигации');
+  }
+
+  if (mobileMenuToggle && mainHeader) {
+    mobileMenuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !mainHeader.classList.contains('menu-open');
+      setMobileMenuOpen(willOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (mainHeader.classList.contains('menu-open') && !mainHeader.contains(e.target)) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && mainHeader.classList.contains('menu-open')) {
+        setMobileMenuOpen(false);
+      }
+    }, { passive: true });
+  }
 
   // Эффект тени у липкого хедера при скролле
   if (mainHeader) {
@@ -257,6 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
         e.preventDefault();
+        setMobileMenuOpen(false);
         const headerH = mainHeader ? mainHeader.getBoundingClientRect().height : 68;
         const top = targetEl.getBoundingClientRect().top + window.scrollY;
         const targetY = targetId === '#hero' ? 0 : Math.max(0, Math.round(top - headerH));
@@ -315,10 +344,76 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================
-  // 3. ФИЛЬТРАЦИЯ КАРТОЧЕК ТРЕНИНГОВ
+  // 3. ФИЛЬТРАЦИЯ КАРТОЧЕК ТРЕНИНГОВ И МОБИЛЬНАЯ КАРУСЕЛЬ
   // ==========================================
   const filterBtns = document.querySelectorAll('.filter-btn');
   const trainingCards = document.querySelectorAll('.training-card');
+  const trainingsGrid = document.querySelector('.trainings-grid');
+  const carouselDotsWrap = document.getElementById('trainings-carousel-dots');
+
+  function getVisibleTrainingCards() {
+    return Array.from(trainingCards).filter(card => !card.classList.contains('is-hidden'));
+  }
+
+  function updateActiveCarouselDot() {
+    if (!trainingsGrid || !carouselDotsWrap) return;
+    const visibleCards = getVisibleTrainingCards();
+    const dots = carouselDotsWrap.querySelectorAll('.carousel-dot');
+    if (visibleCards.length <= 1 || dots.length === 0) return;
+
+    const gridLeft = trainingsGrid.getBoundingClientRect().left;
+    let closestIdx = 0;
+    let minDist = Infinity;
+    visibleCards.forEach((card, idx) => {
+      const dist = Math.abs(card.getBoundingClientRect().left - gridLeft - 20);
+      if (dist < minDist) {
+        minDist = dist;
+        closestIdx = idx;
+      }
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === closestIdx);
+      dot.setAttribute('aria-current', idx === closestIdx ? 'true' : 'false');
+    });
+  }
+
+  function rebuildCarouselDots() {
+    if (!trainingsGrid || !carouselDotsWrap) return;
+    const visibleCards = getVisibleTrainingCards();
+    carouselDotsWrap.innerHTML = '';
+
+    if (visibleCards.length <= 1) {
+      carouselDotsWrap.style.display = 'none';
+      return;
+    }
+    carouselDotsWrap.style.display = '';
+
+    visibleCards.forEach((card, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Программа ${idx + 1} из ${visibleCards.length}`);
+      dot.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
+      dot.addEventListener('click', () => {
+        const targetOffset = Math.max(0, card.offsetLeft - 20);
+        trainingsGrid.scrollTo({ left: targetOffset, behavior: 'smooth' });
+      });
+      carouselDotsWrap.appendChild(dot);
+    });
+  }
+
+  if (trainingsGrid && carouselDotsWrap) {
+    let scrollTick = null;
+    trainingsGrid.addEventListener('scroll', () => {
+      if (scrollTick) return;
+      scrollTick = requestAnimationFrame(() => {
+        updateActiveCarouselDot();
+        scrollTick = null;
+      });
+    }, { passive: true });
+    rebuildCarouselDots();
+  }
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -341,6 +436,11 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.opacity = '';
         card.style.transform = '';
       });
+
+      if (trainingsGrid) {
+        trainingsGrid.scrollTo({ left: 0, behavior: 'auto' });
+      }
+      rebuildCarouselDots();
     });
   });
 
@@ -607,7 +707,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (modalCategoryBadge) modalCategoryBadge.textContent = data.badge;
     if (modalDurationVal) modalDurationVal.textContent = data.duration;
-    if (modalFormatVal) modalFormatVal.textContent = data.format;
+    if (modalFormatVal) {
+      const formats = (data.format || '').split('/').map(s => s.trim()).filter(Boolean);
+      if (formats.length > 1) {
+        modalFormatVal.innerHTML = `<div class="param-format-pills">${formats.map(f => `<span class="param-format-pill">${f}</span>`).join('')}</div>`;
+      } else {
+        modalFormatVal.textContent = data.format || '';
+      }
+    }
     if (modalAudienceVal) {
       if (Array.isArray(data.audience)) {
         modalAudienceVal.innerHTML = `
@@ -794,6 +901,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') {
       closeTrainingModal();
       closeContactModal();
+      setMobileMenuOpen(false);
     }
   });
 
@@ -903,6 +1011,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const trigger = selectBox.querySelector('.custom-select-trigger');
     const valueEl = selectBox.querySelector('.custom-select-value');
     const dropdown = selectBox.querySelector('.custom-select-dropdown');
+    const backdrop = selectBox.querySelector('#custom-select-backdrop');
+    const closeBtn = selectBox.querySelector('#custom-select-close-btn');
     const nativeSelect = selectBox.querySelector('#form-program');
     const options = selectBox.querySelectorAll('.custom-select-option');
     const catBtns = selectBox.querySelectorAll('.select-cat-btn');
@@ -928,6 +1038,14 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    const restoreBodyOverflowIfNoModals = () => {
+      const trainingOpen = document.getElementById('training-modal-overlay')?.classList.contains('active');
+      const contactOpen = document.getElementById('contact-modal')?.classList.contains('active');
+      if (!trainingOpen && !contactOpen) {
+        document.body.style.overflow = '';
+      }
+    };
+
     const toggleDropdown = (open) => {
       const isOpen = open !== undefined ? open : !selectBox.classList.contains('is-open');
       if (isOpen) {
@@ -941,16 +1059,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         selectBox.classList.add('is-open');
         if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
       } else {
         selectBox.classList.remove('is-open');
         if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        restoreBodyOverflowIfNoModals();
       }
     };
 
     selectBox.addEventListener('click', (e) => {
-      if (e.target.closest('.custom-select-option') || e.target.closest('.select-category-bar')) return;
+      if (e.target.closest('.custom-select-dropdown') || e.target.closest('.custom-select-backdrop')) return;
       toggleDropdown();
     });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropdown(false);
+      });
+    }
+
+    if (backdrop) {
+      backdrop.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropdown(false);
+      });
+    }
 
     options.forEach(opt => {
       opt.addEventListener('click', (e) => {
@@ -983,6 +1117,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && selectBox.classList.contains('is-open')) {
+        toggleDropdown(false);
+      }
+    });
+
     selectBox.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -997,7 +1137,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
           if (options.length > 0) {
             options.forEach(o => o.classList.remove('active'));
-            const defaultOpt = selectBox.querySelector('.custom-select-option[data-value="Индивидуальная программа"]') || options[options.length - 1];
+            const defaultOpt = selectBox.querySelector('.custom-select-option[data-value="Тренинг под ваш запрос"]') || options[0];
             if (defaultOpt) {
               defaultOpt.classList.add('active');
               const textEl = defaultOpt.querySelector('.option-text');
@@ -1009,5 +1149,71 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 10);
       });
     }
+  }
+
+  // =========================================================================
+  // 10. КОМПАКТНОЕ РАСКРЫТИЕ ПУНКТОВ В СЕКЦИИ "О ТРЕНЕРЕ" НА МОБИЛЬНЫХ
+  // =========================================================================
+  const mobileBentoCards = document.querySelectorAll('.bento-credential-card, .bento-step-card');
+
+  function refreshMobileBentoExpandables() {
+    const isMobile = window.innerWidth <= 768;
+
+    mobileBentoCards.forEach(card => {
+      const desc = card.querySelector('.bento-cred-desc, .bento-step-desc');
+      if (!isMobile || !desc) {
+        card.classList.remove('is-expandable', 'is-expanded');
+        card.removeAttribute('role');
+        card.removeAttribute('tabindex');
+        card.removeAttribute('aria-expanded');
+        return;
+      }
+
+      const wasExpanded = card.classList.contains('is-expanded');
+      if (wasExpanded) card.classList.remove('is-expanded');
+      const isTruncated = desc.scrollHeight > desc.clientHeight + 1;
+      if (wasExpanded && isTruncated) card.classList.add('is-expanded');
+
+      if (isTruncated) {
+        card.classList.add('is-expandable');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-expanded', card.classList.contains('is-expanded') ? 'true' : 'false');
+      } else {
+        card.classList.remove('is-expandable', 'is-expanded');
+        card.removeAttribute('role');
+        card.removeAttribute('tabindex');
+        card.removeAttribute('aria-expanded');
+      }
+    });
+  }
+
+  if (mobileBentoCards.length > 0) {
+    mobileBentoCards.forEach(card => {
+      const toggleExpand = () => {
+        if (!card.classList.contains('is-expandable')) return;
+        const expanded = card.classList.toggle('is-expanded');
+        card.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      };
+
+      card.addEventListener('click', toggleExpand);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleExpand();
+        }
+      });
+    });
+
+    refreshMobileBentoExpandables();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refreshMobileBentoExpandables);
+    }
+
+    let bentoResizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(bentoResizeTimer);
+      bentoResizeTimer = setTimeout(refreshMobileBentoExpandables, 120);
+    }, { passive: true });
   }
 });
