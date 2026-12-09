@@ -1702,6 +1702,10 @@ button {
   letter-spacing: -0.015em;
 }
 
+.bento-cred-org-mob {
+  display: none;
+}
+
 .bento-cred-desc {
   font-size: clamp(0.84rem, 0.90vw, 0.94rem);
   line-height: 1.38;
@@ -4232,6 +4236,10 @@ button {
   .bento-cred-icon {
     width: 30px;
     height: 30px;
+    margin-top: 0;
+  }
+
+  .bento-credential-card.is-expanded .bento-cred-icon {
     margin-top: 1px;
   }
 
@@ -4241,8 +4249,9 @@ button {
   }
 
   .bento-credential-card {
+    align-items: center;
     gap: 11px;
-    padding: 11px 0;
+    padding: 13px 0;
     height: auto;
     background: none;
     border: none;
@@ -4272,21 +4281,36 @@ button {
     line-height: 1.24;
   }
 
+  .bento-cred-org-mob {
+    display: inline;
+    font-size: 0.82rem;
+    font-weight: 400;
+  }
+
+  .bento-cred-org-mob--break {
+    display: block;
+  }
+
+  .bento-cred-org-desk {
+    display: none;
+  }
+
   .bento-cred-desc,
   .bento-step-desc {
+    display: none;
     font-size: 0.82rem;
-    line-height: 1.4;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-    overflow: hidden;
+    line-height: 1.44;
+    margin-top: 5px;
   }
 
   .bento-credential-card.is-expanded .bento-cred-desc,
   .bento-step-card.is-expanded .bento-step-desc {
     display: block;
-    -webkit-line-clamp: unset;
-    overflow: visible;
+  }
+
+  .bento-credential-card.is-expanded,
+  .bento-step-card.is-expanded {
+    align-items: flex-start;
   }
 
   .bento-credential-card.is-expandable,
@@ -4301,10 +4325,10 @@ button {
     flex-shrink: 0;
     width: 7px;
     height: 7px;
-    margin: 6px 4px 0 auto;
+    margin: 0 4px 0 auto;
     border-right: 1.8px solid var(--fg-muted);
     border-bottom: 1.8px solid var(--fg-muted);
-    transform: rotate(45deg);
+    transform: translateY(-2px) rotate(45deg);
     transition: transform 0.2s ease, border-color 0.2s ease;
   }
 
@@ -4312,13 +4336,18 @@ button {
     border-color: rgba(255, 255, 255, 0.55);
   }
 
+  .bento-credential-card.is-expanded::after,
+  .bento-step-card.is-expanded::after {
+    margin-top: 7px;
+  }
+
   .bento-credential-card.is-expanded::after {
-    transform: rotate(-135deg) translate(-1px, -1px);
+    transform: rotate(-135deg);
     border-color: var(--accent);
   }
 
   .bento-step-card.is-expanded::after {
-    transform: rotate(-135deg) translate(-1px, -1px);
+    transform: rotate(-135deg);
     border-color: #34D399;
   }
 
@@ -4329,8 +4358,9 @@ button {
   .bento-step-card,
   .bento-step-card:hover {
     counter-increment: bento-step;
+    align-items: center;
     gap: 11px;
-    padding: 11px 0;
+    padding: 13px 0;
     height: auto;
     background: none;
     border: none;
@@ -4349,12 +4379,16 @@ button {
     content: counter(bento-step, decimal-leading-zero);
     flex-shrink: 0;
     min-width: 22px;
-    padding-top: 1px;
+    padding-top: 0;
     font-family: var(--font-display);
     font-size: 0.86rem;
     font-weight: 800;
     color: #34D399;
     font-variant-numeric: tabular-nums;
+  }
+
+  .bento-step-card.is-expanded::before {
+    padding-top: 1px;
   }
 
   .bento-step-icon,

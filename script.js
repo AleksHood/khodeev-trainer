@@ -1161,7 +1161,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     mobileBentoCards.forEach(card => {
       const desc = card.querySelector('.bento-cred-desc, .bento-step-desc');
-      if (!isMobile || !desc) {
+      const hasDetails = Boolean(desc && desc.textContent.trim().length > 0);
+      if (!isMobile || !hasDetails) {
         card.classList.remove('is-expandable', 'is-expanded');
         card.removeAttribute('role');
         card.removeAttribute('tabindex');
@@ -1169,22 +1170,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const wasExpanded = card.classList.contains('is-expanded');
-      if (wasExpanded) card.classList.remove('is-expanded');
-      const isTruncated = desc.scrollHeight > desc.clientHeight + 1;
-      if (wasExpanded && isTruncated) card.classList.add('is-expanded');
-
-      if (isTruncated) {
-        card.classList.add('is-expandable');
-        card.setAttribute('role', 'button');
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-expanded', card.classList.contains('is-expanded') ? 'true' : 'false');
-      } else {
-        card.classList.remove('is-expandable', 'is-expanded');
-        card.removeAttribute('role');
-        card.removeAttribute('tabindex');
-        card.removeAttribute('aria-expanded');
-      }
+      card.classList.add('is-expandable');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-expanded', card.classList.contains('is-expanded') ? 'true' : 'false');
     });
   }
 
