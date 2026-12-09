@@ -1702,7 +1702,8 @@ button {
   letter-spacing: -0.015em;
 }
 
-.bento-cred-org-mob {
+.bento-cred-org-mob,
+.bento-cred-br-mob {
   display: none;
 }
 
@@ -4289,6 +4290,11 @@ button {
 
   .bento-cred-org-mob--break {
     display: block;
+    margin-top: 4px;
+  }
+
+  .bento-cred-br-mob {
+    display: inline;
   }
 
   .bento-cred-org-desk {
